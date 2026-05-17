@@ -1,0 +1,225 @@
+[gd_scene load_steps=27 format=3 uid="uid://bgame3d01"]
+
+[ext_resource type="Script" path="res://scripts/player_3d.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/game_3d.gd" id="2_game"]
+[ext_resource type="PackedScene" path="res://scenes/crystal.tscn" id="3_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/sword.tscn" id="4_sword"]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.55, 0.72, 0.88, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.6, 0.65, 0.75, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.32, 0.5, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_block"]
+albedo_color = Color(0.55, 0.5, 0.45, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_step"]
+albedo_color = Color(0.7, 0.65, 0.55, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_block1"]
+size = Vector3(3.5, 1.5, 3.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_block1"]
+size = Vector3(3.5, 1.5, 3.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_block2"]
+size = Vector3(3, 1.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_block2"]
+size = Vector3(3, 1.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stepA"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stepA"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stepB"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stepB"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stepC"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stepC"]
+size = Vector3(2, 3, 2)
+
+[node name="Game3D" type="Node3D"]
+script = ExtResource("2_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 4, 8, 4)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("BoxMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="Block1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.25, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Block1"]
+shape = SubResource("BoxShape3D_block1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Block1"]
+mesh = SubResource("BoxMesh_block1")
+surface_material_override/0 = SubResource("StandardMaterial3D_block")
+
+[node name="Block2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.25, 6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Block2"]
+shape = SubResource("BoxShape3D_block2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Block2"]
+mesh = SubResource("BoxMesh_block2")
+surface_material_override/0 = SubResource("StandardMaterial3D_block")
+
+[node name="StepA" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StepA"]
+shape = SubResource("BoxShape3D_stepA")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StepA"]
+mesh = SubResource("BoxMesh_stepA")
+surface_material_override/0 = SubResource("StandardMaterial3D_step")
+
+[node name="StepB" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.5, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StepB"]
+shape = SubResource("BoxShape3D_stepB")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StepB"]
+mesh = SubResource("BoxMesh_stepB")
+surface_material_override/0 = SubResource("StandardMaterial3D_step")
+
+[node name="StepC" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 2, -10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StepC"]
+shape = SubResource("BoxShape3D_stepC")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StepC"]
+mesh = SubResource("BoxMesh_stepC")
+surface_material_override/0 = SubResource("StandardMaterial3D_step")
+
+[node name="Crystal1" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -10)
+
+[node name="Crystal2" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.1, 0)
+
+[node name="Crystal3" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.1, 5)
+
+[node name="Crystal4" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.6, -5)
+
+[node name="Crystal5" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.6, 6)
+
+[node name="Crystal6" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.1, -10)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Sword" parent="Player/Camera3D" instance=ExtResource("4_sword")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.35, -0.55)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="CrystalLabel" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 360.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 28
+text = "Kristallit: 0 / 6"
+
+[node name="Hint" type="Label" parent="UI"]
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 800.0
+offset_bottom = 82.0
+text = "WASD liiku · hiiri katso · Space hyppy · Shift sprint · LMB miekka · R alusta · ESC valikko"
+
+[node name="Crosshair" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 10.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinPanel" type="Control" parent="UI"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Bg" type="ColorRect" parent="UI/WinPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="UI/WinPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="UI/WinPanel/Center"]
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="UI/WinPanel/Center/Box"]
+theme_override_font_sizes/font_size = 32
+text = "Sankari!"
+horizontal_alignment = 1

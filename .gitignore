@@ -1,0 +1,10 @@
+# Godotin oma valimuisti ja paikalliset import-tiedostot - regeneroituvat
+.godot/
+.import/
+
+# Mahdolliset export-asetukset, joissa voi olla salaisuuksia
+export.cfg
+export_credentials.cfg
+
+# Kaannetyt resurssitiedostot, joita Godot generoi automaattisesti
+*.translation
